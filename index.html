@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta name="description" content="Le boss, c'est toi. Prototype gratuit dans le navigateur." />
+    <!-- Essai privé : à retirer au lancement, quand le nom sera vérifié. -->
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23140b12'/%3E%3Cpath fill='%23f0a04a' d='M20 26L17 14L25 20L32 5L39 20L47 14L44 26L32 29zM20 29L32 32L44 29L45 40L43 46L42 54L39 48L36 49L35 58L29 58L28 49L25 48L22 54L21 46L19 40zM47 30L52 28L54 22L51 8L58 17L60 28L57 36L47 40zM17 30L12 29L11 25L9 28L7 24L5 29L7 36L17 40z'/%3E%3Cpath fill='%23ff5a14' d='M34 41L42 35L42 40L38 43zM30 41L22 35L22 40L26 43z'/%3E%3C/svg%3E" />
+    <title>GRUMBOSS</title>
+    <!-- Écrits dans la page par Vite : l'écran de chargement s'affiche sans attendre aucun autre fichier. -->
+    <link rel="preload" href="./assets/cinzel-latin-900-normal-BI3z7Tow.woff2" as="font" type="font/woff2" crossorigin />
+    <style>@font-face{font-family:Cinzel;font-weight:700;font-display:swap;src:url(./assets/cinzel-latin-700-normal-Dkw14w9r.woff2)format("woff2")}@font-face{font-family:Cinzel;font-weight:900;font-display:swap;src:url(./assets/cinzel-latin-900-normal-BI3z7Tow.woff2)format("woff2")}@font-face{font-family:Alegreya Sans;font-weight:500;font-display:swap;src:url(./assets/alegreya-sans-latin-500-normal-DS713u5J.woff2)format("woff2")}@font-face{font-family:Alegreya Sans;font-weight:700;font-display:swap;src:url(./assets/alegreya-sans-latin-700-normal-DEbcy2sF.woff2)format("woff2")}@font-face{font-family:Alegreya Sans;font-weight:800;font-display:swap;src:url(./assets/alegreya-sans-latin-800-normal-CpHsWMQ0.woff2)format("woff2")}:root{--night:#0b0c10;--slab:#12141c;--slab-hi:#1e212c;--edge:#3a3e4c;--bone:#f3e3c8;--ash:#b9b0a2;--gold:#c98f45;--gold-hi:#ffc06a;--ember:#ff6a1f;--danger:#ff4a2a;--steel:#a9c3d6;--title:"Cinzel", "Palatino Linotype", Palatino, Georgia, serif;--cut:polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);--ink:0 1px 2px #000, 0 0 3px #000, 0 0 6px #000c}*{box-sizing:border-box}html,body{overscroll-behavior:none;background:var(--night);height:100%;color:var(--bone);font-variant-numeric:lining-nums tabular-nums;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;margin:0;font:500 17px/1.3 Alegreya Sans,system-ui,sans-serif;overflow:hidden}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:0 0;border:0}:focus-visible{outline-offset:2px;outline:3px solid #d6f0ff}[hidden]{display:none!important}svg{fill:none;stroke:currentColor;stroke-width:1.9px;stroke-linejoin:round;stroke-linecap:round;vertical-align:-.12em;width:1em;height:1em}i,em{font-style:normal}header,#hint{pointer-events:none;position:fixed}header{inset:calc(60px + env(safe-area-inset-top)) 12px auto;text-align:center;transition:opacity .4s,transform .5s cubic-bezier(.5,0,.8,.4);animation:.9s cubic-bezier(.2,.8,.3,1) both arrive}h1{font:900 clamp(2.6rem, 14.2vw, 5.4rem)/1 var(--title);letter-spacing:.01em;color:#0000;background:linear-gradient(#fff6e4 14%,#f3cf95 48%,#d9752c 78%,#8a2f0e 96%);filter:drop-shadow(0 2px #3b1406)drop-shadow(0 6px 10px #000c)drop-shadow(0 0 20px #ff5a1488);-webkit-background-clip:text;background-clip:text;margin:0;position:relative}header p{letter-spacing:.03em;color:#e6d5ba;text-shadow:var(--ink);justify-content:center;align-items:center;gap:14px;margin:12px 0 0;font-size:1.25rem;display:flex}header h1+p:before,header h1+p:after{content:"";background:linear-gradient(var(--gold-hi), var(--gold));clip-path:polygon(0 50%,88% 38%,94% 0,100% 50%,94% 100%,88% 62%);width:min(17vw,90px);height:7px}header h1+p:after{transform:scaleX(-1)}#memories{color:var(--gold-hi);margin-top:10px;font-size:1rem;font-weight:700}body:not([data-state=asleep],[data-state=loading],[data-state=error]) header{opacity:0;transform:scale(1.35)}@keyframes arrive{0%{opacity:0;transform:translateY(-18px)scale(.96)}}#hint{left:50%;top:calc(152px + env(safe-area-inset-top));clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);width:max-content;max-width:calc(100% - 32px);color:var(--bone);text-align:center;background:linear-gradient(#262a37f2,#12141cf2);margin:0;padding:9px 20px 10px;font-size:1.1rem;font-weight:700;transition:opacity .35s;transform:translate(-50%)}#hint.done,#banner.visible+#hint{opacity:0}body:is([data-state=asleep],[data-state=loading],[data-state=error]) #hint{top:auto;bottom:calc(8.5% + env(safe-area-inset-bottom));clip-path:none;font:700 1.2rem/1.2 var(--title);letter-spacing:.03em;text-shadow:var(--ink);background:0 0;padding:26px 10px 0}body:is([data-state=asleep],[data-state=loading]) #hint:before,body[data-state=asleep] #hint:after{content:"";border:1.5px solid #ffe0b0;width:13px;height:13px;margin-left:-7px;position:absolute;top:2px;left:50%;rotate:45deg}body:is([data-state=asleep],[data-state=loading]) #hint:before{background:#ff8a3a;box-shadow:0 0 16px 3px #ff5a14}body[data-state=asleep] #hint:after{animation:1.9s ease-out infinite ripple}body[data-state=loading] #hint:before{animation:.7s ease-in-out infinite alternate beat}@keyframes ripple{0%{opacity:.9;transform:scale(1)}70%,to{opacity:0;transform:scale(4)}}@keyframes beat{0%{opacity:.45;transform:scale(.75)}}@media (aspect-ratio>=1){header{top:calc(28px + env(safe-area-inset-top))}body:is([data-state=asleep],[data-state=loading]) #hint{bottom:calc(4% + env(safe-area-inset-bottom))}}@media (height<=480px){header{top:calc(12px + env(safe-area-inset-top))}h1{font-size:2.6rem}header p{margin-top:4px;font-size:1.05rem}#memories{margin-top:2px}#hint{top:calc(92px + env(safe-area-inset-top))}}#loader{--lava:0;background:linear-gradient(#07080c,#10121b 45%,#0b0a0e 78%,#160907);transition:opacity .7s ease-in,visibility 0s .7s;position:fixed;inset:0;overflow:hidden}#loader svg{aspect-ratio:16/9;stroke:none;width:auto;height:clamp(62dvh,125vw,100dvh);position:absolute;top:50%;left:50%;overflow:visible;transform:translate(-50%,-50%)}#loader .cold{--spike:#2a2e3d;--spike-lo:#1a1d28;--cloth:#15131b;--cloth-lo:#100f16;--seat:#0c0d13;--bone:#4a4f61;--bone-lo:#2f3342;--gold:#3a3d4b;--gold-lo:#282b37;--rock-hi:#282c3b;--rock:#191c27;--rock-lo:#0f1118;--lava-hi:#0a0b10;--lava-lo:#0a0b10;--tooth:#3c4152}#loader .warm{--spike:#a08d84;--spike-lo:#6b5750;--cloth:#7d0f13;--cloth-lo:#4c080e;--seat:#160d10;--bone:#e6d5bf;--bone-lo:#a5785a;--gold:#f0a04a;--gold-lo:#b9651f;--rock-hi:#5b4a52;--rock:#3a2a31;--rock-lo:#1f161c;--lava-hi:#ffc15a;--lava-lo:#ff6a1f;--tooth:#fff0cf}#loader .fill,#loader .fill>div,#loader .tide{will-change:transform;transition:transform .7s cubic-bezier(.3,.6,.4,1);position:absolute;inset:0}#loader .fill{transform:translateY(calc(100% - var(--lava) * 1%));overflow:hidden;-webkit-mask-image:linear-gradient(#0000,#000 15%);mask-image:linear-gradient(#0000,#000 15%)}#loader .fill>div{transform:translateY(calc(var(--lava) * 1% - 100%))}#loader .tide{transform:translateY(calc(100% - var(--lava) * 1%))}#loader .tide:before{content:"";background:radial-gradient(closest-side,#ff6a1f8c,#c2370f5c 34%,#5a140a38 62%,#0000);width:max(150vw,150vh);height:130vh;margin-left:calc(max(150vw,150vh)/-2);animation:2.4s ease-in-out infinite alternate simmer;position:absolute;top:-34vh;left:50%}#loader:after{content:"";background:linear-gradient(#05070de6,#05070d80 20%,#0000 40% 70%,#0a0507d9 92%);position:absolute;inset:0}#loader b{opacity:0;background:#ffb257;width:5px;height:5px;animation:5s linear infinite ember;position:absolute;bottom:-12px;rotate:45deg;box-shadow:0 0 9px 2px #ff5a14}#loader b:first-of-type{animation-duration:5.6s;animation-delay:-1.2s;left:12%}#loader b:nth-of-type(2){animation-duration:4.4s;animation-delay:-3.1s;left:26%;scale:.7}#loader b:nth-of-type(3){animation-duration:6.4s;animation-delay:-4.6s;left:38%}#loader b:nth-of-type(4){animation-duration:4.9s;animation-delay:-.4s;left:57%;scale:.6}#loader b:nth-of-type(5){animation-duration:5.9s;animation-delay:-2.5s;left:69%}#loader b:nth-of-type(6){animation-duration:4.6s;animation-delay:-1.9s;left:81%;scale:.8}#loader b:nth-of-type(7){animation-duration:6.8s;animation-delay:-5.2s;left:92%;scale:.6}@keyframes ember{8%{opacity:1}60%{opacity:.7}to{opacity:0;transform:translate(-38px,-78vh)scale(.3)}}@keyframes simmer{0%{opacity:.72}}#gauge{z-index:1;left:50%;bottom:calc(8.5% + 37px + env(safe-area-inset-bottom));background:linear-gradient(var(--gold-hi), #7a4c1c);clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%);width:min(58vw,270px);height:12px;padding:2px 3px;position:absolute;transform:translate(-50%)}#gauge i{clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 50%,calc(100% - 5px) 100%,5px 100%,0 50%);background:#140d0c;height:100%;display:block;overflow:hidden}#gauge i:before{content:"";transform-origin:0 0;height:100%;transform:translateX(calc(var(--lava) * 1% - 100%));will-change:transform;background:linear-gradient(90deg,#8a1f08,#ff6a1f 60%,#ffd27a);transition:transform .7s cubic-bezier(.3,.6,.4,1);display:block}#loader.waiting :is(.fill,.fill>div,.tide),#loader.waiting #gauge i:before{transition:transform 14s cubic-bezier(.05,.6,.2,1)}body[data-state=loading] #hint:before,body[data-state=loading]>:not(#loader,header,#hint){visibility:hidden}body:not([data-state=loading]) #gauge{display:none}body:not([data-state=loading],[data-state=error]) #loader{opacity:0;visibility:hidden;pointer-events:none}body[data-state=error] #loader{--lava:0!important}body[data-state=error] #loader b{display:none}#retry{left:50%;bottom:calc(8.5% + 62px + env(safe-area-inset-bottom));color:#1d0d05;min-height:52px;font:700 1.15rem/1 var(--title);clip-path:var(--cut);background:linear-gradient(#ffc06a,#c9762c);padding:0 30px;position:fixed;transform:translate(-50%)}@media (aspect-ratio>=1){#gauge{bottom:calc(4% + 37px + env(safe-area-inset-bottom))}}@media (prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}</style>
+    <script>
+      // Un fichier du jeu n'arrive pas (réseau coupé) : on le dit, au lieu de laisser la lave monter sans fin.
+      addEventListener('error', ({ target }) => {
+        if (target.tagName !== 'SCRIPT') return;
+        const tell = () => {
+          document.body.dataset.state = 'error';
+          document.querySelector('#hint').textContent = 'Le jeu n’a pas pu se télécharger.';
+          document.querySelector('#retry').hidden = false;
+        };
+        document.readyState === 'loading' ? addEventListener('DOMContentLoaded', tell) : tell();
+      }, true);
+    </script>
+    <script type="module" crossorigin src="./assets/index-Dh_QG75q.js"></script>
+  </head>
+  <body data-state="loading">
+    <canvas id="scene" aria-label="Salle du trône de Grumboss"></canvas>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="numbers" aria-hidden="true"></div>
+    <div id="edges" aria-hidden="true"></div>
+    <div id="touch"></div>
+    <div id="stick" aria-hidden="true"><i></i></div>
+
+    <!-- Grumboss et son trône, relevés sur l'accueil réel : la vraie salle apparaît au même endroit. -->
+    <div id="loader">
+      <div class="tide" aria-hidden="true"></div>
+      <div class="cold" aria-hidden="true"><svg viewBox="0 0 1280 720"><g id="king"><path fill="var(--spike)" d="M528,292L560,360L570,356zM548,288L572,352L580,350zM506,330L548,376L554,368zM758,292L716,356L726,360zM738,288L706,350L714,352zM780,330L732,368L738,376z"/><path fill="var(--cloth)" d="M456,312L522,312L522,440L506,452L490,466L472,454L456,444zM766,312L831,312L831,444L815,454L798,466L782,452L766,440z"/><path fill="var(--gold-lo)" d="M478,367L475,356L482,362L488,348L494,362L502,356L499,367L488,369zM477,370L488,372L499,370L500,380L498,385L497,392L494,386L492,387L491,396L485,396L484,387L482,386L479,392L479,385L477,380zM501,370L506,369L508,363L505,351L511,359L513,368L511,376L502,380zM475,370L471,369L470,366L468,369L466,365L464,370L466,376L475,380zM789,367L786,356L793,362L799,348L805,362L813,356L810,367L799,369zM788,370L799,372L810,370L811,380L809,385L808,392L805,386L803,387L802,396L796,396L795,387L793,386L790,392L790,385L788,380zM812,370L817,369L819,363L816,351L822,359L824,368L822,376L813,380zM786,370L782,369L781,366L779,369L777,365L775,370L777,376L786,380z"/><path fill="var(--gold)" d="M453,306L525,306L525,313L453,313zM763,306L834,306L834,313L763,313z"/><path fill="var(--rock)" d="M553,349L732,349L732,374L553,374z"/><path fill="var(--seat)" d="M558,374L727,374L727,620L558,620z"/><path fill="var(--cloth-lo)" d="M578,376L707,376L707,450L578,450z"/><path fill="var(--gold-lo)" d="M592,345L693,345L693,350L592,350z"/><path fill="var(--gold)" d="M626,305L621,286L633,296L643,274L653,296L665,286L660,305L643,308zM625,309L643,313L661,309L662,325L659,334L658,345L653,336L649,338L648,352L638,352L637,338L633,336L628,345L627,334L624,325zM665,310L673,308L676,298L671,278L681,292L684,306L680,319L665,325zM621,310L614,308L613,303L609,308L607,302L603,309L606,319L621,325z"/><path fill="var(--cloth-lo)" d="M566,640L722,640L1010,1100L270,1100z"/><path fill="var(--gold-lo)" d="M566,640L574,640L310,1100L270,1100zM714,640L722,640L1010,1100L970,1100z"/><path fill="var(--rock-lo)" d="M545,470L740,470L735,560L728,640L700,652L590,652L552,640L556,540z"/><path fill="var(--rock)" d="M552,600L575,560L592,572L594,625L570,632zM700,562L716,560L728,600L716,640L694,625z"/><path fill="var(--rock)" d="M466,480L498,458L540,466L556,490L558,520L545,528L508,532L485,520L478,492zM710,454L745,440L792,450L806,468L800,490L794,515L780,528L735,518L714,500z"/><path fill="var(--rock-hi)" d="M466,480L498,458L515,468L500,492L484,492zM710,454L745,440L760,452L788,448L806,468L770,464L740,474L716,470zM762,440L773,421L792,433L786,447L770,450z"/><path fill="var(--rock-lo)" d="M500,492L520,476L552,494L558,520L545,528L508,532zM720,480L764,474L780,500L794,515L780,528L735,518L716,502z"/><path fill="var(--rock)" d="M410,536L422,519L446,520L474,498L500,502L506,522L516,560L516,590L556,604L564,618L560,640L536,642L520,650L495,654L488,630L466,622L446,604L424,582L434,560L434,548zM788,518L800,508L830,518L844,508L854,530L844,542L846,560L854,582L838,602L812,620L798,640L790,652L766,650L752,644L740,650L718,620L730,606L760,592L762,570L768,540L790,530z"/><path fill="var(--rock-hi)" d="M446,520L474,498L500,502L490,514L460,524L436,540zM422,519L446,520L440,530L410,536zM800,508L830,518L820,530L796,532L788,518zM830,518L844,508L854,530L836,528zM474,592L516,590L556,604L530,606L494,602zM730,606L760,594L792,594L800,600L760,608z"/><path fill="var(--rock-lo)" d="M434,560L456,590L470,620L446,604L424,582zM495,654L488,630L500,612L512,622L508,650zM520,650L518,622L528,618L538,642zM812,620L806,590L838,576L838,602zM752,644L750,612L764,612L766,650z"/><path fill="var(--bone-lo)" d="M506,616L516,616L520,632L509,636zM526,619L536,617L540,634L529,637zM545,615L556,613L558,628L548,632zM552,634L565,630L565,642L556,645zM568,628L592,622L598,646L570,648zM682,620L706,620L712,646L684,648zM726,624L738,623L736,638L726,634zM744,628L756,627L756,644L744,642zM765,618L778,615L778,634L768,640z"/><path fill="var(--lava-lo)" d="M486,572L492,570L500,592L492,594zM716,562L726,584L724,600L716,580zM510,520L556,514L545,528L512,533zM716,506L772,520L780,528L735,518zM466,618L488,622L490,628L474,624z"/><path fill="var(--gold)" d="M434,568L436,554L466,536L466,542L442,556zM449,574L452,562L505,544L520,548L526,560L518,576L514,574L518,560L504,551zM478,536L500,528L514,540L512,544L498,534L480,540zM750,556L772,549L800,556L832,572L826,578L790,564L756,562L762,578L752,570zM760,540L772,528L792,532L838,554L834,560L790,538L764,546zM440,584L452,604L446,606L437,592zM836,580L840,592L830,602L826,600z"/><path fill="var(--rock-lo)" d="M594,560L616,548L680,548L706,562L704,600L676,640L640,646L608,630L592,590z"/><path fill="var(--rock)" d="M596,566L610,556L622,574L606,584zM624,578L640,558L650,560L642,580zM642,560L662,560L674,580L652,582zM678,560L688,546L702,560L692,574zM624,584L646,580L650,592L634,604zM652,584L672,586L660,604L646,596zM596,592L612,584L622,596L608,608zM674,586L690,576L704,588L690,600zM624,608L644,602L654,612L638,624z"/><path fill="var(--gold)" d="M577,562L592,566L595,584L580,582zM675,596L700,588L703,602L680,609zM598,612L622,610L622,624L600,626zM632,626L648,616L668,626L672,642L656,650L634,646z"/><path fill="var(--cloth)" d="M640,624L649,616L658,626L649,638z"/><path fill="var(--bone-lo)" d="M464,412L480,403L500,407L560,413L590,424L604,446L580,472L534,462L508,456L480,444L465,430zM670,420L686,400L716,392L745,378L766,366L766,340L772,335L784,344L796,362L792,382L776,404L750,424L730,440L700,452L676,446z"/><path fill="var(--bone)" d="M464,412L480,403L500,407L560,413L592,428L548,430L500,428L486,412zM772,335L784,344L796,362L788,370L776,352zM716,392L745,378L766,366L770,378L740,396L700,408L680,410z"/><path fill="var(--rock)" d="M521,409L538,410L536,440L524,462L511,458L522,432z"/><path fill="var(--lava-lo)" d="M466,414L478,407L486,412L482,422L474,432L466,426z"/><path fill="var(--lava-hi)" d="M470,414L480,410L480,420L472,424z"/><path fill="var(--gold)" d="M713,388L728,383L734,404L749,424L742,436L732,432L722,414zM766,366L772,376L786,380L794,370L796,376L784,384L770,382z"/><path fill="var(--rock-lo)" d="M568,456L600,440L680,438L702,456L704,500L690,530L600,530L574,490z"/><path fill="var(--bone)" d="M594,440L612,442L640,446L668,434L676,442L652,456L640,470L620,472L592,458z"/><path fill="var(--bone-lo)" d="M600,458L640,452L660,452L640,470L626,474zM574,486L600,496L624,500L634,474L644,474L652,498L690,494L702,484L700,520L684,536L640,528L598,530L584,508z"/><path fill="var(--bone)" d="M568,462L574,460L596,472L624,474L629,484L618,496L596,490L580,482zM641,480L654,468L668,462L684,452L697,445L700,456L692,470L676,484L654,494L642,490z"/><path fill="var(--bone)" d="M634,476L642,476L650,506L654,516L640,518L626,514L632,498z"/><path fill="var(--lava-lo)" d="M604,500L626,498L622,506L606,506zM652,500L676,496L672,504L654,506z"/><path fill="var(--lava-lo)" d="M606,518L676,514L680,536L604,538z"/><path fill="var(--bone)" d="M566,522L574,518L588,530L602,538L640,532L676,536L694,528L700,506L698,486L706,490L714,512L710,530L694,546L670,554L640,558L616,552L590,556L572,546L566,534z"/><path fill="var(--bone-lo)" d="M572,546L590,540L616,546L650,546L680,544L710,530L694,546L670,554L640,558L616,552L590,556z"/><path fill="var(--tooth)" d="M598,517L606,519L614,534L602,540zM614,524L622,526L626,536L616,537zM632,523L640,523L642,535L630,535zM674,510L682,518L682,534L668,532z"/><path fill="var(--gold)" d="M658,517L666,528L662,538L654,532z"/><path fill="var(--rock-lo)" d="M564,446L588,452L622,474L600,470L576,462zM640,470L660,450L696,430L680,448L656,464z"/><path fill="var(--cloth)" d="M588,418L590,402L606,390L640,383L664,392L672,404L662,418L620,426z"/><path fill="var(--gold)" d="M564,392L572,408L584,424L600,438L640,446L676,424L682,396L676,378L668,376L684,374L682,384L680,410L660,418L620,424L596,420L582,412L575,392L574,410z"/><path fill="var(--gold)" d="M588,364L612,388L604,394L594,402zM638,362L648,383L632,384z"/><path fill="var(--gold-lo)" d="M600,438L594,424L620,426L650,424L680,414L676,424L640,446z"/><path fill="var(--gold)" d="M616,358L632,384L648,404L648,420L638,440L620,424L613,408z"/><path fill="var(--gold-lo)" d="M616,358L622,390L630,420L638,440L620,424L613,408z"/><path fill="var(--lava-lo)" d="M628,426L636,420L646,424L646,436L640,446L626,434z"/></g></svg></div>
+      <div class="fill warm" aria-hidden="true"><div><svg viewBox="0 0 1280 720"><use href="#king" /></svg></div></div>
+      <b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+      <div id="gauge" role="progressbar" aria-label="Chargement du jeu"><i></i></div>
+    </div>
+    <script>
+      // La lave monte dès le premier affichage. La suite vient de src/main.ts, étape par étape.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const loader = document.querySelector('#loader');
+        if (loader.style.getPropertyValue('--lava')) return;
+        loader.className = 'waiting';
+        loader.style.setProperty('--lava', 46);
+      }));
+    </script>
+    <button type="button" id="retry" onclick="location.reload()" hidden>Réessayer</button>
+
+    <header>
+      <h1>GRUMBOSS</h1>
+      <p>Le boss, c’est toi.</p>
+      <p id="memories" hidden></p>
+    </header>
+
+    <div id="hud">
+      <div id="top">
+        <span id="portrait" aria-hidden="true"></span>
+        <div id="bars">
+          <div id="life" class="bar" role="meter" aria-label="Vie de Grumboss" aria-valuemin="0" aria-valuemax="100">
+            <s></s><i></i><u></u><strong aria-hidden="true">Grumboss</strong><em>Danger</em><b></b>
+          </div>
+          <div id="anger" class="bar" aria-hidden="true"><i></i><u></u></div>
+        </div>
+        <button id="pause-button" type="button" aria-label="Pause" data-icon="pause"></button>
+      </div>
+      <div id="info">
+        <span id="wave"><i data-icon="crown"></i><span><em></em><b></b></span></span><span id="left" role="img"><i data-icon="helmet"></i><b></b></span><span id="learned" hidden></span><span id="chain" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div id="combo" hidden><strong></strong><span></span><i><s></s></i></div>
+      <div id="skills">
+        <button type="button" id="rage" aria-label="Fureur" hidden><span></span><b>FUREUR</b></button>
+        <button type="button" data-skill="grab" aria-label="Attraper puis lancer"><span></span><b></b></button>
+        <button type="button" data-skill="dash" aria-label="Élan"><span></span><b></b></button>
+        <button type="button" data-skill="fist" aria-label="Poing sismique"><span></span><b></b></button>
+        <button type="button" data-skill="laser" aria-label="Rayon de lave"><span></span><b></b></button>
+        <button type="button" data-skill="roar" aria-label="Rugissement"><span></span><b></b></button>
+      </div>
+    </div>
+
+    <div id="flare" aria-hidden="true"></div>
+    <div id="bubble" aria-hidden="true"></div>
+    <div id="shout" aria-hidden="true"></div>
+    <div id="entrance" aria-hidden="true"><strong>Grumboss</strong><span>Le vieux roi</span></div>
+    <div id="herald" role="status"><strong></strong><span></span></div>
+    <div id="growl" role="status" hidden></div>
+    <div id="banner" role="status"><div id="lesson" aria-hidden="true" hidden></div><div><strong></strong><span></span></div></div>
+    <p id="hint" role="status">La lave monte…</p>
+    <output id="debug" hidden></output>
+
+    <dialog id="pause" aria-labelledby="pause-title">
+      <h2 id="pause-title">Pause</h2>
+      <ul id="run" class="tiles"></ul>
+      <button type="button" class="main" data-action="resume"><i data-icon="play"></i><span>Reprendre</span></button>
+      <button type="button" data-action="leave"><i data-icon="exit"></i><span>Terminer et garder mes braises</span></button>
+      <div class="pair">
+        <button type="button" data-action="restart"><i data-icon="restart"></i><span>Recommencer</span></button>
+        <button type="button" data-action="tutorial"><i data-icon="lesson"></i><span></span></button>
+      </div>
+      <ul id="owned" aria-label="Tes attaques évoluées" hidden></ul>
+      <details id="moves" class="list"><summary>Évolutions et enchaînements</summary><ul></ul></details>
+      <details id="feats" class="list"><summary>Exploits</summary><ul></ul></details>
+      <form>
+        <fieldset>
+          <legend><i data-icon="flag"></i>Partie</legend>
+          <label id="level-row"><span>Niveau <small></small></span><input type="range" name="level" min="1" max="5" step="1" /></label>
+          <label><span>Mode assisté <small>moitié moins de dégâts, rayon plus large</small></span><input type="checkbox" name="assisted" /></label>
+          <label><span>Vitesse du jeu</span><input type="range" name="speed" min="60" max="100" step="10" /></label>
+          <label><span>Rappel de pause <small>après 30 minutes</small></span><input type="checkbox" name="breaks" /></label>
+        </fieldset>
+        <fieldset>
+          <legend><i data-icon="sound"></i>Son</legend>
+          <label><span>Bruitages</span><input type="range" name="volume" min="0" max="100" step="10" /></label>
+          <label><span>Musique</span><input type="range" name="music" min="0" max="100" step="10" /></label>
+          <label><span>Son mono <small>même son dans chaque oreille</small></span><input type="checkbox" name="mono" /></label>
+        </fieldset>
+        <fieldset>
+          <legend><i data-icon="eye"></i>Affichage</legend>
+          <label><span>Taille des boutons</span><input type="range" name="size" min="80" max="140" step="10" /></label>
+          <label><span>Opacité</span><input type="range" name="opacity" min="40" max="100" step="10" /></label>
+          <label><span>Affichage minimal</span><input type="checkbox" name="minimal" /></label>
+          <label><span>Mode gaucher</span><input type="checkbox" name="lefty" /></label>
+          <label><span>Dégâts affichés</span><input type="checkbox" name="numbers" /></label>
+          <label><span>Halo et air chaud <small>sans eux, la batterie dure plus longtemps</small></span><input type="checkbox" name="effects" /></label>
+        </fieldset>
+        <fieldset>
+          <legend><i data-icon="pulse"></i>Sensations</legend>
+          <label><span>Secousses</span><input type="checkbox" name="shake" /></label>
+          <label><span>Éclairs de lumière</span><input type="checkbox" name="flashes" /></label>
+          <label><span>Vibrations</span><input type="checkbox" name="vibrate" /></label>
+        </fieldset>
+      </form>
+      <details id="keys"><summary>Touches du clavier</summary><p role="status">Choisis une action, puis appuie sur sa nouvelle touche.</p><div></div></details>
+      <button type="button" class="link" data-action="about">À propos et données</button>
+    </dialog>
+
+    <dialog id="result" aria-labelledby="result-title">
+      <span id="crest" aria-hidden="true"></span>
+      <h2 id="result-title"></h2>
+      <p id="result-text"></p>
+      <p id="result-score"><b></b><span></span></p>
+      <p id="result-lesson" class="note" hidden><i data-icon="alert"></i><span></span> <strong></strong></p>
+      <p id="result-feat" class="note" hidden><i data-icon="star"></i><strong></strong><span></span></p>
+      <ul id="result-more" class="tiles"></ul>
+      <p class="break" hidden>Tu joues depuis 30 minutes. Une petite pause ?</p>
+      <div class="actions">
+        <p id="result-embers" class="embers"><i data-icon="ember"></i><span></span></p>
+        <button type="button" class="main" data-action="restart"><i data-icon="restart"></i><span>Rejouer</span></button>
+        <div class="pair">
+          <button type="button" data-action="forge"><i data-icon="anvil"></i><span>Forge du trône</span></button>
+          <button type="button" class="small" data-action="settings" aria-label="Réglages"><i data-icon="gear"></i></button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="forge" aria-labelledby="forge-title">
+      <h2 id="forge-title">Forge du trône</h2>
+      <p id="forge-embers" class="embers"><i data-icon="ember"></i><span></span></p>
+      <div id="upgrades"></div>
+      <div class="actions">
+        <button type="button" class="main" data-action="restart"><i data-icon="restart"></i><span>Rejouer</span></button>
+        <button type="button" class="link" data-action="unforge">Retour</button>
+      </div>
+    </dialog>
+
+    <dialog id="about" aria-labelledby="about-title">
+      <h2 id="about-title">À propos</h2>
+      <p>GRUMBOSS est un <strong>prototype gratuit</strong>. Pas de compte, de publicité, d’achat ni de suivi.</p>
+      <p>Tes réglages, ton record et ta progression restent sur cet appareil. L’hébergeur du site peut traiter des données techniques, comme l’adresse IP.</p>
+      <p>Tes attaques évoluent en les utilisant, pendant la partie. Rien n’est tiré au sort, rien ne s’achète.</p>
+      <p>Braises : gagnées seulement en jouant, sans limite de temps. Elles ne s’achètent pas et ne se perdent pas.</p>
+      <p>Contact : <a href="https://github.com/sedoussiagh/grumboss" target="_blank" rel="noopener">page GitHub du projet</a></p>
+      <button type="button" data-action="export">Voir et copier mes données</button>
+      <textarea id="data" aria-label="Mes données" rows="6" readonly hidden></textarea>
+      <button type="button" data-action="erase">Effacer mes réglages et ma progression</button>
+      <button type="button" class="main" data-action="back">Retour</button>
+    </dialog>
+
+      <link rel="stylesheet" crossorigin href="./assets/index-DX3smo02.css">
+  </body>
+</html>
